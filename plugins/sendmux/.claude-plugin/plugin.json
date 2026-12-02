@@ -1,7 +1,7 @@
 {
   "name": "sendmux",
   "displayName": "Sendmux (deprecated)",
-  "version": "2.0.9",
+  "version": "2.0.11",
   "description": "Deprecated: install the qubrics plugin from the qubrics marketplace. This compatibility entry includes the same Qubrics skills.",
   "author": {
     "name": "Qubrics",
