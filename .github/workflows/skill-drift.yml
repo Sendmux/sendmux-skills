@@ -85,6 +85,9 @@ jobs:
           SKILLS_REVISION: ${{ github.sha }}
           SDK_REVISION: ${{ steps.source.outputs.sdk_revision }}
         run: |
+          # Static MCP claims follow python-mcp-v3.0.1. Compatibility reads the original commit.
+          git -C "$SENDMUX_SDK" restore --source=551d3e46934c2f605a25ccc0ea072f61c8ed2a2e --worktree -- \
+            packages/python/mcp/pyproject.toml packages/python/mcp/qubrics/mcp/mcp-contract.json
           node --test scripts/check-skill-drift.test.mjs scripts/mailbox-draft-contract-drift.test.mjs scripts/skill-compatibility.test.mjs
           node scripts/check-skill-drift.mjs
           node scripts/skill-compatibility.mjs --prepare-candidate "$RUNNER_TEMP/skill-candidate.json" \

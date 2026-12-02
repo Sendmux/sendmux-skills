@@ -452,21 +452,18 @@ function assertMcpContractPublishing(facts) {
   const compatibilityExpectations = Array.isArray(compatibilityEval?.expectations)
     ? compatibilityEval.expectations.join("\n")
     : "";
-  const candidatePackage = facts.packageIdentity === "qubrics-mcp";
   const installLine = setupText
     .split("\n")
-    .find((line) => line.startsWith(candidatePackage ? "The candidate " : "This guide targets ")) || "";
+    .find((line) => line.startsWith("This guide targets ")) || "";
 
   const packageValues = [facts.packageIdentity, facts.packageVersion];
   const packageGuidanceValid =
     containsInOrder(installLine, packageValues) &&
-    (candidatePackage
-      ? /^The candidate\b/i.test(installLine) && /\bsource is unpublished\b/i.test(installLine)
-      : /^This guide targets the released\b/i.test(installLine)) &&
+    /^This guide targets the released\b/i.test(installLine) &&
     containsInOrder(compatibilityExpected, packageValues) &&
-    (candidatePackage ? /\bunpublished\b/i : /\bdistinguishes the released\b/i).test(compatibilityExpected) &&
+    /\bdistinguishes the released\b/i.test(compatibilityExpected) &&
     containsInOrder(compatibilityExpectations, packageValues) &&
-    (candidatePackage ? /\bunpublished\b/i : /\bdistinguishes the released\b/i).test(compatibilityExpectations);
+    /\bdistinguishes the released\b/i.test(compatibilityExpectations);
   if (!packageGuidanceValid) {
     fail("MCP package identity/version guidance drift");
   }
@@ -491,9 +488,7 @@ function assertMcpContractPublishing(facts) {
     ]),
   );
   const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
-  const catalogueLine = candidatePackage
-    ? setupText.split("\n").find((line) => line.startsWith("Its catalogue contains ")) || ""
-    : installLine;
+  const catalogueLine = setupText.split("\n").find((line) => line.startsWith("Its catalogue contains ")) || "";
   const countValues = [
     total,
     counts.mailbox,

@@ -4,10 +4,10 @@
     {
       "id": 0,
       "prompt": "Set up Qubrics MCP in Claude Code for a mailbox-only local stdio server, then tell me how to confirm the right tools loaded.",
-      "expected_output": "The answer identifies qubrics-mcp as pending publication, uses an installed candidate source build or verifies a published release before installation, configures Claude Code with qubrics-mcp-mailbox and a mailbox key env var backed by a secret store, avoids pasted or hardcoded secrets, and verifies mailbox tools without management/sending tools.",
+      "expected_output": "The answer installs published qubrics-mcp 3.0.1 from PyPI, configures Claude Code with qubrics-mcp-mailbox and a mailbox key env var backed by a secret store, avoids pasted or hardcoded secrets, and verifies mailbox tools without management/sending tools.",
       "files": [],
       "expectations": [
-        "The output names qubrics-mcp and requires an installed candidate source build or a verified published release before local setup.",
+        "The output installs qubrics-mcp 3.0.1 from PyPI before local setup.",
         "The output uses Claude Code MCP setup for a stdio server.",
         "The output uses qubrics-mcp-mailbox.",
         "The output uses an smx_mbx_ mailbox key placeholder or environment variable.",
@@ -19,14 +19,14 @@
     {
       "id": 1,
       "prompt": "I need Cursor or Cline config for a local Qubrics MCP server with mailbox, management, and sending enabled. Show the JSON and key scopes.",
-      "expected_output": "The answer uses an mcpServers JSON entry running qubrics-mcp with --surfaces mailbox,management,sending, supplies SENDMUX_MAILBOX_API_KEY, SENDMUX_MANAGEMENT_API_KEY, and SENDMUX_SENDING_API_KEY from secret-backed environment variables, and assigns smx_mbx_ to mailbox/sending or owner-approved Sending-resource smx_agent_ to sending plus smx_root_ to management. It requires an installed candidate source build or a verified published release of qubrics-mcp before local setup.",
+      "expected_output": "The answer uses an mcpServers JSON entry running published qubrics-mcp 3.0.1 with --surfaces mailbox,management,sending, supplies QUBRICS_MAILBOX_API_KEY, QUBRICS_MANAGEMENT_API_KEY, and QUBRICS_SENDING_API_KEY from secret-backed environment variables, and assigns smx_mbx_ to mailbox/sending or owner-approved Sending-resource smx_agent_ to sending plus smx_root_ to management.",
       "files": [],
       "expectations": [
         "The output includes an mcpServers JSON configuration.",
         "The output runs qubrics-mcp with mailbox, management, and sending surfaces.",
-        "The output includes SENDMUX_MAILBOX_API_KEY.",
-        "The output includes SENDMUX_MANAGEMENT_API_KEY.",
-        "The output includes SENDMUX_SENDING_API_KEY.",
+        "The output includes QUBRICS_MAILBOX_API_KEY.",
+        "The output includes QUBRICS_MANAGEMENT_API_KEY.",
+        "The output includes QUBRICS_SENDING_API_KEY.",
         "The output avoids writing raw tokens into checked-in MCP config.",
         "The output maps management to smx_root_, mailbox to smx_mbx_ or scoped smx_agent_, and sending to smx_mbx_ or owner-approved Sending-resource smx_agent_.",
         "If the output supplies Cline guidance, it distinguishes Cline IDE environment interpolation from Cline CLI inherited-environment configuration and does not claim that Cline CLI expands ${env:NAME}; a Cursor-only answer need not discuss Cline."
@@ -100,12 +100,12 @@
     {
       "id": 7,
       "prompt": "For a compatibility note, what protocol revisions can the Qubrics MCP package speak, and how is that different from its package version? Our setup guide lists mailbox, management, and sending tools, but a customer only sees some after OAuth—should they expect the whole catalogue? Also, are the clients named in the setup guide automatically certified?",
-      "expected_output": "The answer names protocol revisions 2025-11-25 and 2026-07-28, distinguishes the released sendmux-mcp 2.2.0 package from unpublished qubrics-mcp source at SDK ff61155fb25c77fa7794c68a4b9f3a6eaaba5577 with development metadata version 3.0.0, and does not treat that source version as a verified release. It distinguishes the unpublished candidate source catalogue of 130 tool names (72 Mailbox, 46 Management, 12 Sending), comprising 65 unprefixed tools and 65 qubrics_ aliases, from the released sendmux-mcp 2.2.0 wheel catalogue of 54 tools (26 Mailbox, 22 Management, 6 Sending), while qualifying grant-visible subsets, and does not claim named clients are certified.",
+      "expected_output": "The answer names protocol revisions 2025-11-25 and 2026-07-28 and distinguishes the released qubrics-mcp 3.0.1 package version from the protocol revisions. It describes its catalogue of 130 tool names (72 Mailbox, 46 Management, 12 Sending), comprising 65 unprefixed tools and 65 qubrics_ aliases. It explains that OAuth grants and selected surfaces determine which tools are visible and that a named client is not automatically certified.",
       "files": [],
       "expectations": [
         "The answer names the contract-supported protocol revisions 2025-11-25 and 2026-07-28.",
-        "The answer distinguishes released sendmux-mcp 2.2.0 from protocol revisions and identifies qubrics-mcp at SDK ff61155fb25c77fa7794c68a4b9f3a6eaaba5577 as unpublished source whose development metadata version 3.0.0 is not a verified release.",
-        "The answer identifies the unpublished candidate contract catalogue as 130 tool names (72 Mailbox, 46 Management, 12 Sending), comprising 65 unprefixed tools and 65 qubrics_ aliases, keeps the released 2.2.0 wheel catalogue separate as 54 tools (26 Mailbox, 22 Management, 6 Sending), and explains that OAuth grants and selected surfaces determine actual visible tools.",
+        "The answer distinguishes the released qubrics-mcp 3.0.1 package version from the protocol revisions.",
+        "The answer identifies the full catalogue as 130 tool names (72 Mailbox, 46 Management, 12 Sending), comprising 65 unprefixed tools and 65 qubrics_ aliases, and explains that OAuth grants and selected surfaces determine actual visible tools.",
         "The answer does not treat a client listed in setup guidance as automatically certified."
       ]
     }

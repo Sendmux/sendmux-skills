@@ -739,13 +739,11 @@ test("requires consistent package publication guidance in the setup guide and ca
     const fixture = makeContractFixture(t);
     const baseline = runFixtureChecker(fixture);
     assert.equal(baseline.status, 0, `${location} baseline: ${baseline.stderr}`);
-    const candidate = readFileSync(path.join(fixture.skillsRoot, "skills/qubrics-mcp-setup/SKILL.md"), "utf8").includes("The candidate ");
-
     if (location === "guide") {
       replaceFixtureText(
         path.join(fixture.skillsRoot, "skills/qubrics-mcp-setup/SKILL.md"),
-        candidate ? "The candidate " : "targets the released",
-        candidate ? "The released " : "targets the unpublished",
+        "targets the released",
+        "targets the unpublished",
       );
     } else {
       mutateJson(
@@ -754,14 +752,14 @@ test("requires consistent package publication guidance in the setup guide and ca
           const compatibility = value.evals.find((entry) => entry.id === 7);
           if (location === "expected_output") {
             compatibility.expected_output = compatibility.expected_output.replaceAll(
-              candidate ? "unpublished" : "distinguishes the released",
-              candidate ? "published" : "distinguishes the unpublished",
+              "distinguishes the released",
+              "distinguishes the unpublished",
             );
           } else {
             compatibility.expectations = compatibility.expectations.map((text) =>
               text.replaceAll(
-                candidate ? "unpublished" : "distinguishes the released",
-                candidate ? "published" : "distinguishes the unpublished",
+                "distinguishes the released",
+                "distinguishes the unpublished",
               ),
             );
           }
@@ -812,9 +810,7 @@ test("rejects substring matches for published contract values and sync fields", 
           "skills/qubrics-mcp-setup/SKILL.md",
         );
         const original = readFileSync(guidePath, "utf8");
-        const guideLine = original.includes("The candidate ")
-          ? field === "total" ? /^Its catalogue contains .+$/m : /^The candidate .+$/m
-          : /^This guide targets .+$/m;
+        const guideLine = field === "total" ? /^Its catalogue contains .+$/m : /^This guide targets .+$/m;
         const changed = original.replace(guideLine, (line) =>
           line.replaceAll(value, replacement),
         );

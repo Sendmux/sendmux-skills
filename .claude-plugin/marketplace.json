@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "qubrics",
-  "description": "Official Qubrics Agent Skills for email, mailbox, MCP, CLI, and SDK workflows.",
+  "description": "Qubrics is building one gateway for AI agents to use marketing APIs. These skills cover email, which is live today.",
   "owner": {
     "name": "Qubrics",
     "url": "https://qubrics.com"
@@ -10,7 +10,7 @@
     {
       "name": "qubrics",
       "source": "./plugins/qubrics",
-      "description": "Official Qubrics Agent Skills for email, mailbox, MCP, CLI, and SDK workflows.",
+      "description": "Qubrics is building one gateway for AI agents to use marketing APIs. These skills cover email, which is live today.",
       "version": "2.0.9",
       "author": {
         "name": "Qubrics"
