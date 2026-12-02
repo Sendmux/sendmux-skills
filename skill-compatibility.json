@@ -4950,7 +4950,7 @@
       "skillDigest": "d72f60471193f9223bd42d64a8b46d0442d631582112fef7266ed68d9626383b",
       "contractDigest": "5349bfeb2c52b15380a524399de6302ee693849866d8b80d000697a214bcbb03",
       "record": "evidence/skill-compatibility/reviews/rebrand-finish-1533/qubrics-getting-started.json",
-      "sha256": "f7fa9b9b1e11e8d1d1094d242484365a63285d60a736c0c0c77c04ddd6ea65ad"
+      "sha256": "11852f169fe2b661643b9ca31519466e1e5b479c0d269d780885abd5ba1701af"
     },
     {
       "skill": "qubrics-mailbox-agent",

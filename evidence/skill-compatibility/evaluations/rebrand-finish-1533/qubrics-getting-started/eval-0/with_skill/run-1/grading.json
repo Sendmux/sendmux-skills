@@ -11,9 +11,9 @@
       "evidence": "The example uses pipx install qubrics-mcp from PyPI."
     },
     {
-      "text": "Use the Qubrics credential names before the Sendmux fallbacks.",
+      "text": "Use the Qubrics API key variable before the Sendmux fallback.",
       "passed": true,
-      "evidence": "The final paragraph explains the QUBRICS-first precedence with two examples."
+      "evidence": "The final paragraph names QUBRICS_API_KEY as preferred and SENDMUX_API_KEY as a fallback."
     }
   ],
   "summary": {
