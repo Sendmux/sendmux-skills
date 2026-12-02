@@ -23,9 +23,9 @@ const PLUGIN_NAME = "qubrics";
 const PLUGIN_NAMES = [PLUGIN_NAME, "sendmux"];
 const DISPLAY_NAME = "Qubrics";
 const DESCRIPTION =
-  "Official Qubrics Agent Skills for email, mailbox, MCP, CLI, and SDK workflows.";
+  "Qubrics is building one gateway for AI agents to use marketing APIs. These skills cover email, which is live today.";
 const LONG_DESCRIPTION =
-  "Official Qubrics Agent Skills teach Codex how to send email, read mailboxes, manage team resources, and choose efficient Qubrics API, CLI, MCP, or SDK workflows.";
+  "Qubrics is building a gateway that brings marketing APIs for AI together with one API key and one prepaid wallet. The roadmap spans Gateway, Hosted and Connectors. Email is live today. Use these skills to send email, work with agent mailboxes and manage sending through Qubrics APIs, SDKs, CLI and MCP tools.";
 const DEPRECATED_DESCRIPTION =
   "Deprecated: install the qubrics plugin from the qubrics marketplace. This compatibility entry includes the same Qubrics skills.";
 const CURSOR_LOGO = "assets/qubrics-emblem.svg";
@@ -133,7 +133,7 @@ function codexPluginManifest(metadata, pluginName = PLUGIN_NAME) {
       displayName: pluginName === "sendmux" ? "Sendmux (deprecated)" : DISPLAY_NAME,
       shortDescription: pluginName === "sendmux"
         ? "Deprecated: install Qubrics from the qubrics marketplace."
-        : "Use Qubrics email, mailbox, MCP, CLI, and SDK workflows.",
+        : "Marketing APIs for AI. These skills cover email, which is live today.",
       longDescription: pluginName === "sendmux" ? DEPRECATED_DESCRIPTION : LONG_DESCRIPTION,
       developerName: "Qubrics",
       category: "Communication",

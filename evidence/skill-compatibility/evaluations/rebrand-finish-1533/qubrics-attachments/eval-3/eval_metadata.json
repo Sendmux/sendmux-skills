@@ -1,0 +1,13 @@
+{
+  "eval_id": 3,
+  "prompt": "A hosted MCP agent with shell access needs to attach ./report.pdf through the Qubrics Sending API without base64. What flow should it use?",
+  "assertions": [
+    "The output chooses sending_create_attachment_upload.",
+    "The output includes filename, content_type, and size_bytes.",
+    "The output uses PUT to the returned upload_url.",
+    "The output uses the returned X-Qubrics-Upload-Token header as the primary header. It may mention X-Sendmux-Upload-Token as a compatibility alias.",
+    "The output says not to include a Qubrics API key on the PUT.",
+    "The output keeps the signed URL, upload token, and returned secret headers out of child process arguments and retained stdout or stderr.",
+    "The output sends with an attachment_id reference."
+  ]
+}

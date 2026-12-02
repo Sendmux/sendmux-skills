@@ -1,0 +1,9 @@
+{
+  "eval_id": 0,
+  "prompt": "I want to set up Qubrics MCP now. What's the official hosted endpoint, how do I install the current Python MCP package for a local server from a package index, and which generic API key environment variable takes precedence for that local MCP server?",
+  "assertions": [
+    "Use the Qubrics hosted OAuth endpoint.",
+    "Give a package-index install for the published Python MCP package.",
+    "Use the Qubrics API key variable before the Sendmux fallback."
+  ]
+}

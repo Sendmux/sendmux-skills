@@ -113,7 +113,7 @@ content_type: application/pdf
 size_bytes: 5242880
 ```
 
-If the exact local size exceeds the returned `max_size_bytes`, stop before transfer. Otherwise, execute the returned `PUT` against the upload URL with the exact returned `Content-Type`, `Content-Length`, and `X-Sendmux-Upload-Token` header values through a non-argv ephemeral channel:
+If the exact local size exceeds the returned `max_size_bytes`, stop before transfer. Otherwise, use the returned `X-Qubrics-Upload-Token`, `Content-Type` and `Content-Length` values for the `PUT`. The legacy `X-Sendmux-Upload-Token` header remains a compatibility alias. Pass the URL and headers through curl's standard input to keep them out of process arguments.
 
 ```bash
 UPLOAD_RESULT="$(
@@ -122,7 +122,7 @@ UPLOAD_RESULT="$(
     --data-binary @./report.pdf <<CURL_CONFIG
 request = "$UPLOAD_METHOD"
 url = "$UPLOAD_URL"
-header = "X-Sendmux-Upload-Token: $UPLOAD_TOKEN"
+header = "X-Qubrics-Upload-Token: $UPLOAD_TOKEN"
 header = "Content-Type: $UPLOAD_CONTENT_TYPE"
 header = "Content-Length: $UPLOAD_CONTENT_LENGTH"
 CURL_CONFIG
@@ -298,7 +298,7 @@ The combined package also exposes `@qubrics/sdk/node`.
 
 Mailbox:
 
-Python examples below use SDK source `a326bc923fff448470d908bb527afaaa35f6d739`. The `qubrics-mailbox` and `qubrics-sending` distributions are pending publication. Run an installed source build. Before installing either distribution from a package index, verify that the intended release is published.
+Use the published `qubrics-mailbox` package for Mailbox examples and `qubrics-sending` for Sending examples.
 
 ```python
 from qubrics.mailbox import create_mailbox_client, read_mailbox_text_attachment, send_mailbox_message_with_files

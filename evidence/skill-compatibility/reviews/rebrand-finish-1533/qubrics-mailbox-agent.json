@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-mailbox-agent",
+  "skillDigest": "8a15454bd39c137f0fbdcfd99435b6e11efa81912e1139955fc71288ff84530d",
+  "contractDigest": "45abcd8fb5c1e0d1e9654450e8658ce74820963671d97edbc75a0c7091c42bb8",
+  "sourceRevisions": {
+    "app": "06a1d50eeb483e8a4c6aeb8da64832c5d3dc5a7e",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "d481266dd8f4c3f3791c4627a05c49d8eee53374"
+  },
+  "reviewer": "OpenAI Codex source review",
+  "rationale": "The published qubrics-mcp 3.0.1 contract contains the draft tools listed in the updated skill, including create, get, list, update, send, delete and schedule. The request shapes, key scopes, revision checks and approval instructions remain unchanged.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-mailbox-agent/SKILL.md",
+      "sha256": "fefda6d2c2e2009ba411bb38ee01215e3f629dbd979bdd8cec0e98c96c11f38c"
+    }
+  ]
+}

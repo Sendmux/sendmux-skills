@@ -181,7 +181,7 @@ test("builds marketplace plugin bundles from canonical skills", () => {
       displayName: "Qubrics",
       version: "1.2.3",
       description:
-        "Official Qubrics Agent Skills for email, mailbox, MCP, CLI, and SDK workflows.",
+        "Qubrics is building one gateway for AI agents to use marketing APIs. These skills cover email, which is live today.",
       author: { name: "Qubrics" },
       homepage: "https://qubrics.com/docs/guides/agent-skills",
       repository: "https://github.com/qubrics/skills",

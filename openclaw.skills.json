@@ -1,5 +1,5 @@
 {
-  "owner": "sendmux.ai",
+  "owner": "roshanjonah",
   "outputRoot": "dist/clawhub/skills",
   "homepage": "https://github.com/qubrics/skills",
   "version": "2.0.9",
@@ -25,6 +25,21 @@
     ]
   },
   "envVars": {
+    "QUBRICS_ACCESS_TOKEN": "Optional externally managed OAuth access token for CLI HTTP requests. The CLI does not refresh it.",
+    "QUBRICS_API_KEY": "Optional Qubrics API key or scoped agent token used by CLI, SDK, HTTP, or MCP examples.",
+    "QUBRICS_ROOT_KEY": "Example secret-store variable for a root key. Pass its value through QUBRICS_API_KEY or the authorised request header.",
+    "QUBRICS_MBX_KEY": "Example secret-store variable for a mailbox key. Pass its value through QUBRICS_API_KEY or the authorised request header.",
+    "QUBRICS_PROFILE": "Optional Qubrics CLI profile name.",
+    "QUBRICS_BASE_URL": "Optional Qubrics API base URL override for CLI examples.",
+    "QUBRICS_MCP_SURFACES": "Optional comma-separated surfaces for the combined Qubrics MCP server.",
+    "QUBRICS_MAILBOX_API_KEY": "Optional mailbox key for the Mailbox surface in the combined Qubrics MCP server.",
+    "QUBRICS_MANAGEMENT_API_KEY": "Optional root key for the Management surface in the combined Qubrics MCP server.",
+    "QUBRICS_SENDING_API_KEY": "Optional send-capable mailbox key or owner-approved agent token for the Sending MCP surface.",
+    "QUBRICS_MCP_HTTP_BEARER_TOKEN": "Optional bearer token expected by the local HTTP MCP server.",
+    "QUBRICS_MCP_OPENAPI_INPUT_DIR": "Schema directory override. Leave unset in this workflow.",
+    "QUBRICS_MCP_APP_OPENAPI": "App schema override. Leave unset in this workflow.",
+    "QUBRICS_MCP_SENDING_OPENAPI": "Sending schema override. Leave unset in this workflow.",
+    "QUBRICS_MCP_ALLOW_UNAUTHENTICATED_HTTP": "Disables HTTP authentication when enabled. Leave unset in this workflow.",
     "SENDMUX_ACCESS_TOKEN": "Optional externally managed OAuth access token for CLI HTTP requests; the CLI does not refresh it.",
     "SENDMUX_API_KEY": "Optional Qubrics API key or scoped agent token used by CLI, SDK, HTTP, or MCP examples.",
     "SENDMUX_ROOT_KEY": "Optional Qubrics root key for account-level Management API setup.",
@@ -39,22 +54,7 @@
     "SENDMUX_MCP_OPENAPI_INPUT_DIR": "Schema directory override. Leave unset in this workflow.",
     "SENDMUX_MCP_APP_OPENAPI": "App schema override. Leave unset in this workflow.",
     "SENDMUX_MCP_SENDING_OPENAPI": "Sending schema override. Leave unset in this workflow.",
-    "SENDMUX_MCP_ALLOW_UNAUTHENTICATED_HTTP": "Disables HTTP authentication when enabled. Leave unset in this workflow.",
-    "QUBRICS_ACCESS_TOKEN": "Optional externally managed OAuth access token for CLI HTTP requests; the CLI does not refresh it.",
-    "QUBRICS_API_KEY": "Optional Qubrics API key or scoped agent token used by CLI, SDK, HTTP, or MCP examples.",
-    "QUBRICS_ROOT_KEY": "Example secret-store variable for a root key; explicitly pass its value through QUBRICS_API_KEY or the authorised request header.",
-    "QUBRICS_MBX_KEY": "Example secret-store variable for a mailbox key; explicitly pass its value through QUBRICS_API_KEY or the authorised request header.",
-    "QUBRICS_PROFILE": "Optional Qubrics CLI profile name.",
-    "QUBRICS_BASE_URL": "Optional Qubrics API base URL override for CLI examples.",
-    "QUBRICS_MAILBOX_API_KEY": "Optional mailbox key for the Mailbox surface in the candidate Qubrics MCP server.",
-    "QUBRICS_MANAGEMENT_API_KEY": "Optional root key for the Management surface in the candidate Qubrics MCP server.",
-    "QUBRICS_SENDING_API_KEY": "Optional send-capable mailbox key or owner-approved agent token for the candidate Qubrics MCP Sending surface.",
-    "QUBRICS_MCP_HTTP_BEARER_TOKEN": "Optional bearer token expected by the candidate Qubrics local HTTP MCP server.",
-    "QUBRICS_MCP_SURFACES": "Inherited alias supported by the unpublished MCP source; leave unset for the released local MCP workflow.",
-    "QUBRICS_MCP_OPENAPI_INPUT_DIR": "Inherited alias supported by the unpublished MCP source; leave unset for the released local MCP workflow.",
-    "QUBRICS_MCP_APP_OPENAPI": "Inherited alias supported by the unpublished MCP source; leave unset for the released local MCP workflow.",
-    "QUBRICS_MCP_SENDING_OPENAPI": "Inherited alias supported by the unpublished MCP source; leave unset for the released local MCP workflow.",
-    "QUBRICS_MCP_ALLOW_UNAUTHENTICATED_HTTP": "Inherited alias supported by the unpublished MCP source; leave unset for the released local MCP workflow."
+    "SENDMUX_MCP_ALLOW_UNAUTHENTICATED_HTTP": "Disables HTTP authentication when enabled. Leave unset in this workflow."
   },
   "skills": {
     "qubrics-attachments": {

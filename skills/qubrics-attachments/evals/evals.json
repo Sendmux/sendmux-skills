@@ -31,13 +31,13 @@
     {
       "id": 2,
       "prompt": "Show TypeScript and Python Qubrics helpers for sending an email with a local file attachment without manual base64 encoding.",
-      "expected_output": "The answer uses @qubrics/mailbox/node or @qubrics/sending/node helpers in TypeScript and qubrics.mailbox or qubrics.sending file helpers in Python, with file paths rather than hand-written base64. It identifies the Python examples as unpublished source and verifies a published release before recommending installation of the new Python distributions.",
+      "expected_output": "The answer uses @qubrics/mailbox/node or @qubrics/sending/node helpers in TypeScript and qubrics.mailbox or qubrics.sending file helpers in Python, with file paths rather than hand-written base64. It identifies the corresponding published Python distributions.",
       "files": [],
       "expectations": [
         "The output names @qubrics/mailbox/node or @qubrics/sending/node.",
         "The output names sendMailboxMessageWithFiles or sendEmailWithFiles.",
         "The output names Python send_mailbox_message_with_files or send_email_with_files.",
-        "The output imports Python helpers from qubrics.mailbox or qubrics.sending and identifies the new Python distributions as pending publication.",
+        "The output imports Python helpers from qubrics.mailbox or qubrics.sending and names the corresponding published PyPI distribution.",
         "The output passes a file path.",
         "The output avoids manual base64 encoding."
       ]
@@ -45,13 +45,13 @@
     {
       "id": 3,
       "prompt": "A hosted MCP agent with shell access needs to attach ./report.pdf through the Qubrics Sending API without base64. What flow should it use?",
-      "expected_output": "The answer calls sending_create_attachment_upload with filename, content_type, and size_bytes, PUTs the file bytes to the returned upload_url with returned headers including X-Sendmux-Upload-Token and no Qubrics API key, then passes the returned attachment_id in sending_send_email attachments[].",
+      "expected_output": "The answer calls sending_create_attachment_upload with filename, content_type, and size_bytes, PUTs the file bytes to the returned upload_url with returned headers including X-Qubrics-Upload-Token and no Qubrics API key, then passes the returned attachment_id in sending_send_email attachments[].",
       "files": [],
       "expectations": [
         "The output chooses sending_create_attachment_upload.",
         "The output includes filename, content_type, and size_bytes.",
         "The output uses PUT to the returned upload_url.",
-        "The output uses X-Sendmux-Upload-Token or returned headers.",
+        "The output uses the returned X-Qubrics-Upload-Token header as the primary header. It may mention X-Sendmux-Upload-Token as a compatibility alias.",
         "The output says not to include a Qubrics API key on the PUT.",
         "The output keeps the signed URL, upload token, and returned secret headers out of child process arguments and retained stdout or stderr.",
         "The output sends with an attachment_id reference."

@@ -82,13 +82,13 @@ CLI:
 npm install -g @qubrics/cli
 ```
 
-MCP: `qubrics-mcp` is pending publication. For setup now, use hosted OAuth at `https://mcp.qubrics.com/mcp` or an authorised existing server. Verify the intended release before using this install command:
+MCP: Connect to the hosted OAuth server at `https://mcp.qubrics.com/mcp` or install `qubrics-mcp` from PyPI to run it locally:
 
 ```bash
 pipx install qubrics-mcp
 ```
 
-SDK source `a326bc923fff448470d908bb527afaaa35f6d739` provides the `qubrics-mcp` executables and reads `QUBRICS_*` credential names before the `SENDMUX_*` fallbacks. For local configuration and the released-package distinction, use [Qubrics MCP setup](../qubrics-mcp-setup/SKILL.md).
+The package provides the `qubrics-mcp` executables and reads `QUBRICS_*` credential names before the `SENDMUX_*` fallbacks. Follow [Qubrics MCP setup](../qubrics-mcp-setup/SKILL.md) to configure a local client.
 
 TypeScript SDK packages:
 

@@ -4,16 +4,15 @@ Use this playbook before publishing the pack, and whenever the Qubrics OpenAPI, 
 
 ## Source Repos
 
-- Skills pack: `/Users/rj/Desktop/GIT-REPOS/sendmux-skills`
-- Docs/OpenAPI snapshots: `/Users/rj/Desktop/GIT-REPOS/sendmux-docs`
-- SDK/CLI/MCP packages: `/Users/rj/Desktop/GIT-REPOS/sendmux-sdk`
+- Skills pack: `/path/to/sendmux-skills`
+- Docs/OpenAPI snapshots: `/path/to/sendmux-docs`
+- SDK/CLI/MCP packages: `/path/to/sendmux-sdk`
 
-Override paths only when running from a different checkout:
+Set both source paths in the shell you use for the drift checks. Use an SDK checkout at the release documented in the MCP setup skill.
 
 ```bash
-SENDMUX_DOCS=/path/to/sendmux-docs \
-SENDMUX_SDK=/path/to/sendmux-sdk \
-node scripts/check-skill-drift.mjs
+export SENDMUX_DOCS=/path/to/sendmux-docs
+export SENDMUX_SDK=/path/to/sendmux-sdk
 ```
 
 ## Drift Check
@@ -41,8 +40,8 @@ If the script fails, treat the error as a source-to-skill drift signal. Update t
 1. Refresh source facts:
 
    ```bash
-   git -C /Users/rj/Desktop/GIT-REPOS/sendmux-docs status --short
-   git -C /Users/rj/Desktop/GIT-REPOS/sendmux-sdk status --short
+   git -C "$SENDMUX_DOCS" status --short
+   git -C "$SENDMUX_SDK" status --short
    node scripts/check-skill-drift.mjs
    ```
 
@@ -86,7 +85,8 @@ Use this to prove the check fails when a source surface changes:
 
 ```bash
 mkdir -p /tmp/sendmux-skills-drift
-node -e "const fs=require('fs'); const src='/Users/rj/Desktop/GIT-REPOS/sendmux-docs/openapi-sending.json'; const dst='/tmp/sendmux-skills-drift/openapi-sending.json'; const spec=JSON.parse(fs.readFileSync(src,'utf8')); delete spec.paths['/emails/send/batch']; fs.writeFileSync(dst, JSON.stringify(spec, null, 2));"
+node -e 'const fs = require("node:fs"); const spec = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); delete spec.paths["/emails/send/batch"]; process.stdout.write(JSON.stringify(spec));' \
+  "$SENDMUX_DOCS/openapi-sending.json" > /tmp/sendmux-skills-drift/openapi-sending.json
 SENDMUX_SENDING_OPENAPI=/tmp/sendmux-skills-drift/openapi-sending.json \
 node scripts/check-skill-drift.mjs
 ```

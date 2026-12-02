@@ -2,7 +2,7 @@
   "name": "qubrics",
   "displayName": "Qubrics",
   "version": "2.0.9",
-  "description": "Official Qubrics Agent Skills for email, mailbox, MCP, CLI, and SDK workflows.",
+  "description": "Qubrics is building one gateway for AI agents to use marketing APIs. These skills cover email, which is live today.",
   "author": {
     "name": "Qubrics",
     "url": "https://qubrics.com"
