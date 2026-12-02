@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "skill_name": "qubrics-attachments"
+  },
+  "runs": [
+    {
+      "configuration": "with_skill",
+      "eval_id": 3,
+      "run_number": 1,
+      "result": {
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "pass_rate": 1
+      },
+      "expectations": [
+        {
+          "text": "The output chooses sending_create_attachment_upload.",
+          "passed": true,
+          "evidence": "Step 2 calls the Sending upload tool."
+        },
+        {
+          "text": "The output includes filename, content_type, and size_bytes.",
+          "passed": true,
+          "evidence": "Step 2 gives all three fields and tells the reader to measure the exact size."
+        },
+        {
+          "text": "The output uses PUT to the returned upload_url.",
+          "passed": true,
+          "evidence": "Step 3 uses the returned PUT method and signed URL."
+        },
+        {
+          "text": "The output uses the returned X-Qubrics-Upload-Token header as the primary header. It may mention X-Sendmux-Upload-Token as a compatibility alias.",
+          "passed": true,
+          "evidence": "Step 3 names the Qubrics header alongside the exact returned header values."
+        },
+        {
+          "text": "The output says not to include a Qubrics API key on the PUT.",
+          "passed": true,
+          "evidence": "Step 3 leaves the Authorization header off the PUT."
+        },
+        {
+          "text": "The output keeps the signed URL, upload token, and returned secret headers out of child process arguments and retained stdout or stderr.",
+          "passed": true,
+          "evidence": "Step 3 uses curl configuration on stdin and keeps the URL, token and response out of arguments and logs."
+        },
+        {
+          "text": "The output sends with an attachment_id reference.",
+          "passed": true,
+          "evidence": "Step 4 uses the final attachment_id in the Sending call."
+        }
+      ]
+    }
+  ]
+}

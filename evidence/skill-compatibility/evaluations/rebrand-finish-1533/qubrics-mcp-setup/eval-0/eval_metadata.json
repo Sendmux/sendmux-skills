@@ -1,0 +1,13 @@
+{
+  "eval_id": 0,
+  "prompt": "Set up Qubrics MCP in Claude Code for a mailbox-only local stdio server, then tell me how to confirm the right tools loaded.",
+  "assertions": [
+    "The output installs qubrics-mcp 3.0.1 from PyPI before local setup.",
+    "The output uses Claude Code MCP setup for a stdio server.",
+    "The output uses qubrics-mcp-mailbox.",
+    "The output uses an smx_mbx_ mailbox key placeholder or environment variable.",
+    "The output avoids pasted or hardcoded raw secrets and prefers secret-backed environment variables.",
+    "The output keeps the mailbox API key out of process arguments, including shell-expanded claude mcp add --env values.",
+    "The output says mailbox-only should not expose management_* or sending_* tools."
+  ]
+}

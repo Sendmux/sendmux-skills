@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "workflow",
+  "skill": "qubrics-getting-started",
+  "skillDigest": "d72f60471193f9223bd42d64a8b46d0442d631582112fef7266ed68d9626383b",
+  "contractDigest": "5349bfeb2c52b15380a524399de6302ee693849866d8b80d000697a214bcbb03",
+  "sourceRevisions": {
+    "app": "06a1d50eeb483e8a4c6aeb8da64832c5d3dc5a7e",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "d481266dd8f4c3f3791c4627a05c49d8eee53374"
+  },
+  "previousSkillDigest": "aec42bf3c8c21038749fbef5d3753bd689bf74edfcabd79c56b500ea6bf2e21b",
+  "reviewer": "OpenAI Codex independent evaluator and grader",
+  "rationale": "An offline evaluation of the exact candidate skill selected the current hosted resource and the publicly available qubrics-mcp installation, with QUBRICS_API_KEY ahead of its compatibility alias.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-getting-started/SKILL.md",
+      "sha256": "cecb061b86e8eeb935d84b28117dfbf3d11fcabdcfd187579b2305aa35fb2c3a"
+    },
+    {
+      "path": "evidence/skill-compatibility/evaluations/rebrand-finish-1533/qubrics-getting-started/eval-0/eval_metadata.json",
+      "sha256": "1f072778fdfaca12c0edee8baeddaf8b50f6cde15b47867b7c08bcb190eecaf3"
+    },
+    {
+      "path": "evidence/skill-compatibility/evaluations/rebrand-finish-1533/qubrics-getting-started/eval-0/with_skill/run-1/receipt.json",
+      "sha256": "9143443f0ad9a083539c76cb84e2e400f9415703dccfcab1057c5ff26ac779c4"
+    },
+    {
+      "path": "evidence/skill-compatibility/evaluations/rebrand-finish-1533/qubrics-getting-started/eval-0/with_skill/run-1/outputs/response.md",
+      "sha256": "df2c101c397fb26ead897d6c459fb2fa4c6e2709a43d7aadb1c01ed62865b4c5"
+    },
+    {
+      "path": "evidence/skill-compatibility/evaluations/rebrand-finish-1533/qubrics-getting-started/eval-0/with_skill/run-1/grading.json",
+      "sha256": "76b5ef2c97078f4015fe38d926f017eafd07dff37b4686d74a30d3b64692c521"
+    },
+    {
+      "path": "evidence/skill-compatibility/evaluations/rebrand-finish-1533/qubrics-getting-started/benchmark.json",
+      "sha256": "42d27c762f02acb718c1cafda910bb052f964e5ad354f9561e2f1cde016bea7a"
+    }
+  ]
+}

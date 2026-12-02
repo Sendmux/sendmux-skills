@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "The output installs qubrics-mcp 3.0.1 from PyPI before local setup.",
+      "passed": true,
+      "evidence": "Step 1 installs qubrics-mcp==3.0.1 with pip."
+    },
+    {
+      "text": "The output uses Claude Code MCP setup for a stdio server.",
+      "passed": true,
+      "evidence": "Step 2 configures Claude Code with type stdio."
+    },
+    {
+      "text": "The output uses qubrics-mcp-mailbox.",
+      "passed": true,
+      "evidence": "The command field selects qubrics-mcp-mailbox."
+    },
+    {
+      "text": "The output uses an smx_mbx_ mailbox key placeholder or environment variable.",
+      "passed": true,
+      "evidence": "Step 3 names smx_mbx_ and a placeholder."
+    },
+    {
+      "text": "The output avoids pasted or hardcoded raw secrets and prefers secret-backed environment variables.",
+      "passed": true,
+      "evidence": "Step 3 loads the key from the secret store."
+    },
+    {
+      "text": "The output keeps the mailbox API key out of process arguments, including shell-expanded claude mcp add --env values.",
+      "passed": true,
+      "evidence": "Step 3 keeps the key out of process arguments and uses Claude Code expansion."
+    },
+    {
+      "text": "The output says mailbox-only should not expose management_* or sending_* tools.",
+      "passed": true,
+      "evidence": "Step 4 treats visible Management or Sending tools as evidence of an incorrect entry."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1
+  }
+}

@@ -4937,6 +4937,34 @@
       "contractDigest": "e354c6a5a9a285fbe30bff20ac8487f840d7cf7c141ee01ce886376b99c46623",
       "record": "evidence/skill-compatibility/reviews/sdk-1164-20261124/qubrics-mcp-setup.json",
       "sha256": "9217869e36f81d473d80f758879c2587505391bf1998ec33249861856660bb6d"
+    },
+    {
+      "skill": "qubrics-attachments",
+      "skillDigest": "2ea0a7d83dce72d3de2f2b3fc21cd3adcb02d78e53f4714ff85426df0d793d47",
+      "contractDigest": "037117be5dc5114c7cc14de2bdbe09dfc0ee2011cc952ba014e5167a78dbcbb4",
+      "record": "evidence/skill-compatibility/reviews/rebrand-finish-1533/qubrics-attachments.json",
+      "sha256": "e93864acb4f4cc7fa60dbd2ba9933debd1dba0f88070622e8b738caaae9ed6c6"
+    },
+    {
+      "skill": "qubrics-getting-started",
+      "skillDigest": "d72f60471193f9223bd42d64a8b46d0442d631582112fef7266ed68d9626383b",
+      "contractDigest": "5349bfeb2c52b15380a524399de6302ee693849866d8b80d000697a214bcbb03",
+      "record": "evidence/skill-compatibility/reviews/rebrand-finish-1533/qubrics-getting-started.json",
+      "sha256": "f7fa9b9b1e11e8d1d1094d242484365a63285d60a736c0c0c77c04ddd6ea65ad"
+    },
+    {
+      "skill": "qubrics-mailbox-agent",
+      "skillDigest": "8a15454bd39c137f0fbdcfd99435b6e11efa81912e1139955fc71288ff84530d",
+      "contractDigest": "45abcd8fb5c1e0d1e9654450e8658ce74820963671d97edbc75a0c7091c42bb8",
+      "record": "evidence/skill-compatibility/reviews/rebrand-finish-1533/qubrics-mailbox-agent.json",
+      "sha256": "a0dfbb1560adcce223fe14c7eea26ba6b0f0868f63712719705d9b4c4ba22c1e"
+    },
+    {
+      "skill": "qubrics-mcp-setup",
+      "skillDigest": "490784519c26c070634ddd6dd2c6e5b6ddc0494bdcb06390da01786ba0520193",
+      "contractDigest": "bab95d30966d57a842304b42f4933326cbb28995dfd120ec47ade64c8809acdb",
+      "record": "evidence/skill-compatibility/reviews/rebrand-finish-1533/qubrics-mcp-setup.json",
+      "sha256": "1d40584836a602a9cd6842bcf1415a756eb058df70fcded19435553f762d6c0a"
     }
   ],
   "releaseInputs": {

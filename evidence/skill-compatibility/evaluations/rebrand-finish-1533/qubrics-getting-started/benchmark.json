@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "skill_name": "qubrics-getting-started"
+  },
+  "runs": [
+    {
+      "configuration": "with_skill",
+      "eval_id": 0,
+      "run_number": 1,
+      "result": {
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "pass_rate": 1
+      },
+      "expectations": [
+        {
+          "text": "Use the Qubrics hosted OAuth endpoint.",
+          "passed": true,
+          "evidence": "The first paragraph uses https://mcp.qubrics.com/mcp."
+        },
+        {
+          "text": "Give a package-index install for the published Python MCP package.",
+          "passed": true,
+          "evidence": "The example uses pipx install qubrics-mcp from PyPI."
+        },
+        {
+          "text": "Use the Qubrics credential names before the Sendmux fallbacks.",
+          "passed": true,
+          "evidence": "The final paragraph explains the QUBRICS-first precedence with two examples."
+        }
+      ]
+    }
+  ]
+}

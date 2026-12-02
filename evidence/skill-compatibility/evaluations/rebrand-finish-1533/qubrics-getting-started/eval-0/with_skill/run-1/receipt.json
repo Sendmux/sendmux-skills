@@ -1,0 +1,6 @@
+{
+  "arm": "with_skill",
+  "skill_sha256": "cecb061b86e8eeb935d84b28117dfbf3d11fcabdcfd187579b2305aa35fb2c3a",
+  "prompt_sha256": "8153c71d50abc763a75ea6c5f9c3de8aeb6d2c8ef96c25e5a163d65f6d824f17",
+  "mode": "offline model response"
+}

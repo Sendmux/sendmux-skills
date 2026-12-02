@@ -1,0 +1,6 @@
+Use the Sending API’s presigned upload flow. The hosted MCP agent creates the upload intent, and its shell transfers the raw PDF bytes.
+
+1. Validate the MCP connection and verify that it returns the intended account identity. Measure the exact byte size of `./report.pdf`, for example with `wc -c < ./report.pdf`.
+2. Call `sending_create_attachment_upload` with `filename: report.pdf`, `content_type: application/pdf`, and the measured `size_bytes`. Omit the Mailbox-only `presign_upload_url` flag. If the file exceeds the returned `max_size_bytes`, stop before transferring it and use a smaller file or an approved external link.
+3. Use the returned `PUT` method, signed URL, and exact `X-Qubrics-Upload-Token`, `Content-Type`, and `Content-Length` headers. Pass the URL and headers through a stdin-fed `curl --config -` and stream the file with `--data-binary @./report.pdf`. Leave the `Authorization` header off the `PUT` and keep the signed URL, token, and response out of logs and process arguments.
+4. Read the `attachment_id` from the successful `PUT` response and clear the temporary response. Pass `attachments: [{"attachment_id":"att_..."}]` to `sending_send_email` or `sending_send_email_batch`. The `upload_id` identifies the temporary upload intent.

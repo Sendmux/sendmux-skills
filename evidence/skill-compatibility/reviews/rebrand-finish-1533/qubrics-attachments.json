@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "workflow",
+  "skill": "qubrics-attachments",
+  "skillDigest": "2ea0a7d83dce72d3de2f2b3fc21cd3adcb02d78e53f4714ff85426df0d793d47",
+  "contractDigest": "037117be5dc5114c7cc14de2bdbe09dfc0ee2011cc952ba014e5167a78dbcbb4",
+  "sourceRevisions": {
+    "app": "06a1d50eeb483e8a4c6aeb8da64832c5d3dc5a7e",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "d481266dd8f4c3f3791c4627a05c49d8eee53374"
+  },
+  "previousSkillDigest": "f06e0579bf0f3ee52dcffcc23393b323c5fe9050b939e2694b28731d30ca9a5e",
+  "reviewer": "OpenAI Codex independent evaluator and grader",
+  "rationale": "An offline evaluation of the exact candidate skill led with X-Qubrics-Upload-Token, kept upload credentials out of arguments and used the final attachment ID. The current Sending API contract documents the old header as a compatibility alias.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-attachments/SKILL.md",
+      "sha256": "57f3115e56492d6d4c1fdd658e13d17b5f653d67990684ae06fe32752953742f"
+    },
+    {
+      "path": "evidence/skill-compatibility/evaluations/rebrand-finish-1533/qubrics-attachments/eval-3/eval_metadata.json",
+      "sha256": "0e075715d9fa50bedb303c61162bb92587fe411b875020fe233de5c664a7d243"
+    },
+    {
+      "path": "evidence/skill-compatibility/evaluations/rebrand-finish-1533/qubrics-attachments/eval-3/with_skill/run-1/receipt.json",
+      "sha256": "8aed34414adcd4d67cb307c86125d39bde12b045a2fad4681c7d476ae5a39803"
+    },
+    {
+      "path": "evidence/skill-compatibility/evaluations/rebrand-finish-1533/qubrics-attachments/eval-3/with_skill/run-1/outputs/response.md",
+      "sha256": "0cf5cf118c77a3ae7983673ae93ebc0bffc73a96d02ad6828ffc7eb1263ea3f7"
+    },
+    {
+      "path": "evidence/skill-compatibility/evaluations/rebrand-finish-1533/qubrics-attachments/eval-3/with_skill/run-1/grading.json",
+      "sha256": "a82c298c1c323949f167974d08db78039d497e509f93cb537360caaf3b15dea6"
+    },
+    {
+      "path": "evidence/skill-compatibility/evaluations/rebrand-finish-1533/qubrics-attachments/benchmark.json",
+      "sha256": "0b40103edddf091c62ee4d3fcba7e0c5f1778ae0dacef2e547cf8abdff93973c"
+    }
+  ]
+}
