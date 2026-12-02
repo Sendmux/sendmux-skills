@@ -11,7 +11,7 @@
       "name": "qubrics",
       "source": "./plugins/qubrics",
       "description": "Qubrics is building one gateway for AI agents to use marketing APIs. These skills cover email, which is live today.",
-      "version": "2.0.9",
+      "version": "2.0.11",
       "author": {
         "name": "Qubrics"
       },
@@ -22,7 +22,7 @@
       "name": "sendmux",
       "source": "./plugins/sendmux",
       "description": "Deprecated: install the qubrics plugin from the qubrics marketplace. This compatibility entry includes the same Qubrics skills.",
-      "version": "2.0.9",
+      "version": "2.0.11",
       "author": {
         "name": "Qubrics"
       },
