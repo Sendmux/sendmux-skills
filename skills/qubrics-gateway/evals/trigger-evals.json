@@ -1,0 +1,8 @@
+[
+  {"query":"How do I validate an email with Qubrics and understand the supplier price?","should_trigger":true},
+  {"query":"Use Qubrics search and execute to find an endpoint and call it.","should_trigger":true},
+  {"query":"Show the Qubrics Gateway usage and supplier-order request bodies.","should_trigger":true},
+  {"query":"What does the Qubrics Gateway 402 response contain?","should_trigger":true},
+  {"query":"How do I send an email with Qubrics?","should_trigger":false},
+  {"query":"How do I configure the hosted Qubrics MCP server?","should_trigger":false}
+]

@@ -265,6 +265,23 @@
         "idempotency",
         "mcp"
       ]
+    },
+    "qubrics-gateway": {
+      "displayName": "Qubrics Gateway",
+      "description": "Find and call Qubrics Gateway endpoints for email validation, discovery, execution, partner failover, supplier order, usage and prepaid-wallet errors. Do not use for Sending, Mailbox, Management or hosted MCP setup workflows.",
+      "categories": [
+        "Developer Tools",
+        "Automation",
+        "Communication"
+      ],
+      "topics": [
+        "qubrics",
+        "gateway",
+        "api",
+        "email-validation",
+        "wallet",
+        "failover"
+      ]
     }
   }
 }

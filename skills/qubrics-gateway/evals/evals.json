@@ -1,0 +1,54 @@
+{
+  "skill_name": "qubrics-gateway",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Show me how to validate an email through Qubrics Gateway, including the price, optional waterfall, idempotency, and what happens when a supplier is unavailable.",
+      "expected_output": "Uses https://api.qubrics.com/v1/enrichment/validate-email with email and optional waterfall, explains MillionVerifier at $0.0039 and ZeroBounce at $0.0195, charges the serving partner for every result except unknown, uses Idempotency-Key, and explains outage failover, served_by, and $0 unknown or failed outcomes.",
+      "files": [],
+      "expectations": [
+        "The output uses the api.qubrics.com host and the validate-email route.",
+        "The output states the two current validation prices.",
+        "The output explains that waterfall advances only after unknown and charges the first non-unknown result.",
+        "The output explains Idempotency-Key reuse and the serving partner fields.",
+        "The output states that outages and unknown or failed outcomes do not charge the wallet."
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "I want an agent to discover a Qubrics capability and call it without learning every endpoint first. Give the Gateway search and execute request shapes and billing rules.",
+      "expected_output": "Uses POST /v1/search with query, optional category and detail, then POST /v1/execute with endpoint_id and params. Explains search is free, execute adds no wrapper fee, and the selected endpoint keeps its own permission, rate class and charge.",
+      "files": [],
+      "expectations": [
+        "The output gives both public Gateway routes.",
+        "The output includes query, category and detail for search.",
+        "The output includes endpoint_id and params for execute.",
+        "The output says search is free and execute preserves the selected endpoint billing."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How can I change the email-validation partner order and inspect what my team spent? Include the request bodies, pagination limits and returned usage fields.",
+      "expected_output": "Uses account/get-supplier-order and account/set-supplier-order with endpoint_id and supplier_order, then account/usage with start_at, end_at, limit and cursor. Explains the order is the complete team failover chain, usage is free, the range is at most 31 days, limit is 1 to 100, and usage includes endpoint, served_by, result class, price in microdollars and time.",
+      "files": [],
+      "expectations": [
+        "The output includes both supplier-order routes and their request fields.",
+        "The output explains that omitted partners are never used.",
+        "The output includes usage time range, cursor and limit constraints.",
+        "The output lists the usage call fields and daily totals."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "What should my agent do when a Qubrics Gateway call returns 402 or 429?",
+      "expected_output": "Explains the prepaid wallet 402 fields balance_microdollars, amount_needed_microdollars and top_up_url, the key-spend-limit 402 fields, and the per-team per-second limits of 50 paid, 100 other free and 1,000 email or mailbox calls. Explains Retry-After and that rate-limit or supplier-cap refusals cost $0.",
+      "files": [],
+      "expectations": [
+        "The output names all three insufficient-balance fields.",
+        "The output distinguishes insufficient balance from a key spend limit.",
+        "The output states all three rate classes and limits.",
+        "The output explains Retry-After and the $0 refusal rule."
+      ]
+    }
+  ]
+}

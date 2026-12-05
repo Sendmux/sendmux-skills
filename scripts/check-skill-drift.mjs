@@ -42,6 +42,7 @@ const expectedSkills = [
   "qubrics-mcp-setup",
   "qubrics-send-email",
   "qubrics-token-efficient-usage",
+  "qubrics-gateway",
 ];
 
 const requiredSendingPaths = [

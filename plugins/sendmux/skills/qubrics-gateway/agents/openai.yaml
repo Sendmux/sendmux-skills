@@ -1,0 +1,4 @@
+interface:
+  display_name: "Qubrics Gateway"
+  short_description: "Find and call Qubrics Gateway endpoints."
+  default_prompt: "Use $qubrics-gateway to discover or call a Qubrics Gateway endpoint safely. Route Sending, Mailbox, Management and hosted MCP setup elsewhere."
