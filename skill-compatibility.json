@@ -6,6 +6,9 @@
     "sendmux-mcp-setup": "qubrics-mcp-setup"
   },
   "dependencies": {
+    "qubrics-gateway": {
+      "public": {}
+    },
     "agent-email-inbox": {
       "app": [
         "mailboxBatchGetMessages",
