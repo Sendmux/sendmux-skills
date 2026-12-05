@@ -94,6 +94,7 @@ The catalogue is built item by item from the local API, SDK, CLI, and MCP source
 | `qubrics-mcp-setup`             | Connecting Qubrics MCP servers to an agent client.                                                      |
 | `qubrics-token-efficient-usage` | Choosing low-token Qubrics calls and avoiding wasteful reads.                                           |
 | `qubrics-email-for-agents`      | Giving an AI agent an inbox, durable self-registration flow, or email workflow, even when Qubrics is not named. |
+| `qubrics-gateway`               | Finding and calling Gateway endpoints, handling wallet charges, partner failover, supplier order and usage. |
 
 ## Target matrix
 

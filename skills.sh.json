@@ -30,6 +30,13 @@
         "qubrics-management",
         "qubrics-token-efficient-usage"
       ]
+    },
+    {
+      "title": "Gateway",
+      "description": "Skills for discovering and calling partner capabilities through the Qubrics Gateway, excluding Sending, Mailbox, Management and hosted MCP setup workflows.",
+      "skills": [
+        "qubrics-gateway"
+      ]
     }
   ]
 }
